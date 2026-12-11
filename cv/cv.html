@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Remy Ngatia · CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bakbak+One&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* Same type and colour system as the portfolio site. Print: A4. */
+  @page { size: A4; margin: 0; }
+  :root { --fg: #16140f; --muted: #67625a; --accent: #3346ff; --rule: #e2ded4; --paper: #fbfaf7; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--paper); }
+  body { font-family: 'Karla', sans-serif; color: var(--fg); font-size: 9.6pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; padding: 15mm 16mm 13mm; position: relative; page-break-after: always; overflow: hidden; display: flex; flex-direction: column; }
+  .page:last-child { page-break-after: auto; }
+
+  .label { font-size: 7pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: 36mm 1fr; column-gap: 7mm; }
+
+  header { padding-bottom: 7mm; border-bottom: 1.2pt solid var(--fg); }
+  .name { font-family: 'Bakbak One', sans-serif; font-size: 46pt; line-height: .9; letter-spacing: -.01em; }
+  .name span { color: var(--accent); }
+  .head-row { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 4mm; gap: 8mm; }
+  .role { font-size: 12pt; font-weight: 600; }
+  .contact { text-align: right; font-size: 8.6pt; line-height: 1.6; color: var(--muted); }
+  .contact a { color: var(--fg); text-decoration: none; font-weight: 600; }
+
+  .intro { margin-top: 6mm; }
+  .intro p:not(.label) { font-size: 11pt; line-height: 1.5; max-width: 140mm; }
+
+  .figures { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 6mm; border-top: .6pt solid var(--rule); }
+  .figures div { padding: 3.2mm 3mm 0 0; }
+  .figures b { display: block; white-space: nowrap; font-family: 'Bakbak One', sans-serif; font-size: 15pt; font-weight: 400; line-height: 1.05; }
+  .figures span { font-size: 7.8pt; color: var(--muted); line-height: 1.3; display: block; margin-top: 1mm; }
+
+  section { margin-top: 7mm; }
+  .sec-title { padding-top: .4mm; }
+
+  .job { padding-bottom: 4.6mm; margin-bottom: 4.6mm; border-bottom: .6pt solid var(--rule); }
+  .job:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+  .when { font-size: 8.2pt; font-weight: 600; color: var(--muted); padding-top: .9mm; }
+  .when small { display: block; font-weight: 400; margin-top: .6mm; }
+  .job h3 { font-family: 'Bakbak One', sans-serif; font-weight: 400; font-size: 13pt; line-height: 1.15; }
+  .org { font-weight: 700; color: var(--accent); font-size: 9pt; margin-top: .6mm; }
+  ul { list-style: none; margin-top: 2.2mm; display: flex; flex-direction: column; gap: 1.3mm; }
+  li { position: relative; padding-left: 4mm; }
+  li::before { content: ''; position: absolute; left: 0; top: 2.05mm; width: 1.6mm; height: .6pt; background: var(--fg); }
+  li b { font-weight: 700; }
+
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+  .skills h4 { font-size: 9pt; font-weight: 700; margin-bottom: 1.2mm; }
+  .skills p { color: var(--muted); font-size: 8.8pt; }
+  .edu p + p { margin-top: 2mm; }
+  .edu b { display: block; }
+  .edu span { color: var(--muted); }
+
+  footer { margin-top: auto; display: flex; justify-content: space-between; padding-top: 4mm; border-top: .6pt solid var(--rule); }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <header>
+    <h1 class="name">Remy<br />Ngatia<span>.</span></h1>
+    <div class="head-row">
+      <p class="role">Head of UX, Design Research &amp; Product</p>
+      <p class="contact">
+        <a href="mailto:remyngatia@gmail.com">remyngatia@gmail.com</a><br />
+        Nairobi, Kenya · open to remote<br />
+        <a href="https://thashiznitt.github.io/work-portfolio/">Portfolio: thashiznitt.github.io/work-portfolio</a>
+      </p>
+    </div>
+  </header>
+
+  <div class="intro grid">
+    <p class="label sec-title">Profile</p>
+    <p>I lead UX, design research and product teams that ship money and AI products at national scale. Twelve years across fintech, banking and telecoms, most recently at Safaricom, where our products reach more than 50 million customers. On a career break since August 2026. I still prototype myself, so ideas meet real users and real data early.</p>
+  </div>
+
+  <div class="grid">
+    <span></span>
+    <div class="figures">
+      <div><b>50M+</b><span>Safaricom customers reached by the products I design for</span></div>
+      <div><b>KES 400M+</b><span>annual UX and research budget</span></div>
+      <div><b>−40%</b><span>manual work through AI agent workflows</span></div>
+      <div><b>MSK 2023</b><span>Best New Product, I&amp;M digital lending</span></div>
+    </div>
+  </div>
+
+  <section class="grid">
+    <p class="label sec-title">Experience</p>
+    <div>
+      <div class="job grid" style="grid-template-columns: 1fr; ">
+        <div>
+          <h3>Lead UX &amp; Design Research, AI Adoption</h3>
+          <p class="org">Safaricom PLC · Senior Management · 2024 to Aug 2026</p>
+          <ul>
+            <li>Ran the UX, technical research and journey innovation budget of <b>KES 400M+</b> across Safaricom’s digital products and lifestyle services.</li>
+            <li>Led design research across a portfolio serving <b>50M+ customers</b>, on platforms that generated KES 157.4B in revenue in FY 2024.</li>
+            <li>Shaped <b>ZiiDi Trader</b>, which puts Nairobi Securities Exchange shares inside M‑PESA, and designed the savings engine behind the <b>ZiiDi</b> money market fund, grown to <b>KES 4B</b>.</li>
+            <li>Led strategy, design and launch of <b>S‑Hook</b>, a youth platform with <b>2.5M+</b> early adopters, and acquisition for the Safaricom Emerald premium tier.</li>
+            <li>Led the 2026 journey updates for the <b>MySafaricom App</b>, the home of M‑PESA revenue lines.</li>
+            <li>Built research and evaluation frameworks for AI agent workflows on LLM and Google ADK stacks for <b>8,000+ employees</b> at 99.9% uptime: manual overhead down <b>40%</b>, more than <b>10,000 hours</b> saved a year.</li>
+            <li>Introduced a delivery framework that lifted sprint velocity <b>25%</b> while holding the design standard.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <h3>Design &amp; Research Lead</h3>
+        <p class="org">I&amp;M Bank Kenya · 2020 to 2024</p>
+        <ul>
+          <li>Led research and rebuilt the bank’s digital journeys, onboarding and service blueprints: cross sell up <b>25%</b> and fewer customers lost during onboarding.</li>
+          <li>Wrote the <b>Product Development Framework</b> used by <b>7 squads</b>: sprint cadence, delivery governance and outcome tracking. Managed <b>5</b> product managers and a <b>KES 300M+</b> annual design budget.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="label"><span>Remy Ngatia · CV</span><span>1 / 2</span></footer>
+</div>
+
+<div class="page">
+  <section class="grid" style="margin-top: 0;">
+    <p class="label sec-title">Experience</p>
+    <div>
+      <div class="job">
+        <h3>Design &amp; Research Lead, continued</h3>
+        <p class="org">I&amp;M Bank Kenya · 2020 to 2024</p>
+        <ul>
+          <li>Led UX and delivery of short term digital lending: retail loan book up <b>15%</b>, and the <b>MSK Award 2023</b> for Best New Product.</li>
+          <li>Measured and improved payment journeys across P2P, B2C and C2B: transaction performance up <b>40%</b> after release.</li>
+          <li>Kept every release within Central Bank of Kenya guidelines, data protection and AML law, in a year the bank posted a KES 11.6B profit.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <h3>Head of Products &amp; Innovation Advisor</h3>
+        <p class="org">Contractor and advisor · IDAR Tech and The Boardroom HQ · 2019 to 2020</p>
+        <ul>
+          <li>Advised and delivered product work for <b>Qhala</b>, <b>Microsoft</b> and <b>UBA Bank</b>.</li>
+          <li>Ran service blueprints and product lifecycles tied directly to client P&amp;L, for B2B and B2C products.</li>
+          <li>Turned research on large customer datasets into clear engineering backlogs.</li>
+          <li>Designed and tested agent workflows that cut task time on enterprise workforce tools by <b>35%</b>.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <h3>Product Design Lead</h3>
+        <p class="org">Don’t Be Silent · Berlin · 2017 to 2019</p>
+        <ul>
+          <li>Led an international product design squad through a platform turnaround, from rough wireframes to shipped web frontends that lifted engagement and adoption.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <h3>Art Director &amp; Product Designer</h3>
+        <p class="org">WPP Scangroup · Mazakworld · Nairobi · 2014 to 2017</p>
+        <ul>
+          <li>Art directed campaigns for <b>Coca‑Cola</b>, <b>Safaricom</b>, <b>KCB Bank</b>, <b>Equity Bank</b> and <b>Britam</b>, and designed my first digital products.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <p class="label sec-title">Skills</p>
+    <div class="skills">
+      <div><h4>Design and research</h4><p>Human centred design, design thinking, service blueprints, journey design, interaction design, research and validation frameworks.</p></div>
+      <div><h4>Product and build</h4><p>0 to 1 products, React, TypeScript, Python with FastAPI, Supabase and Postgres, agent frameworks, RAG pipelines, REST APIs.</p></div>
+      <div><h4>Leadership</h4><p>P&amp;L and portfolio management, building innovation squads (grew a banking innovation hub from 33 to 55 people on a KES 206M plan), squad operations, hiring and mentoring, CBK compliance, data protection and AML.</p></div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <p class="label sec-title">Education</p>
+    <div class="edu">
+      <p><b>MA Strategic Design, Human Centred Design</b><span>SRH Berlin School of Design and Communication, Germany. Thesis: Improving Financial Services in Kenya Through Mobile Technology.</span></p>
+      <p><b>BA Interactive Animation</b><span>SAE Institute, Dubai</span></p>
+    </div>
+  </section>
+
+  <footer class="label"><span>remyngatia@gmail.com</span><span>2 / 2</span></footer>
+</div>
+
+</body>
+</html>
