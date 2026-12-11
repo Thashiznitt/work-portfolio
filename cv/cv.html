@@ -30,12 +30,12 @@
   .intro { margin-top: 6mm; }
   .intro p:not(.label) { font-size: 11pt; line-height: 1.5; max-width: 140mm; }
 
-  .figures { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 6mm; border-top: .6pt solid var(--rule); }
+  .figures { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 4.5mm; border-top: .6pt solid var(--rule); }
   .figures div { padding: 3.2mm 3mm 0 0; }
   .figures b { display: block; white-space: nowrap; font-family: 'Bakbak One', sans-serif; font-size: 15pt; font-weight: 400; line-height: 1.05; }
   .figures span { font-size: 7.8pt; color: var(--muted); line-height: 1.3; display: block; margin-top: 1mm; }
 
-  section { margin-top: 7mm; }
+  section { margin-top: 6mm; }
   .sec-title { padding-top: .4mm; }
 
   .job { padding-bottom: 4.6mm; margin-bottom: 4.6mm; border-bottom: .6pt solid var(--rule); }
@@ -49,6 +49,9 @@
   li::before { content: ''; position: absolute; left: 0; top: 2.05mm; width: 1.6mm; height: .6pt; background: var(--fg); }
   li b { font-weight: 700; }
 
+  .links { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .links p { font-size: 9pt; }
+  .links a { color: var(--accent); text-decoration: none; }
   .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
   .skills h4 { font-size: 9pt; font-weight: 700; margin-bottom: 1.2mm; }
   .skills p { color: var(--muted); font-size: 8.8pt; }
@@ -90,6 +93,15 @@
   </div>
 
   <section class="grid">
+    <p class="label sec-title">Core competencies</p>
+    <div class="skills">
+      <div><h4>Design innovation and research</h4><p>Human centred design (HCD), UX and UI strategy, design thinking, service design blueprints, journey innovation, interaction design, user research and validation frameworks.</p></div>
+      <div><h4>Product and technical</h4><p>0 to 1 product development, full stack architecture, Python (FastAPI), React, TypeScript, Supabase and Postgres, agentic AI frameworks, RAG pipelines, REST APIs.</p></div>
+      <div><h4>Leadership and governance</h4><p>P&amp;L and portfolio management, cross functional squad operations, building innovation squads (33 to 55 people), systems observability, CBK compliance, data protection (GDPR and AML).</p></div>
+    </div>
+  </section>
+
+  <section class="grid">
     <p class="label sec-title">Experience</p>
     <div>
       <div class="job grid" style="grid-template-columns: 1fr; ">
@@ -107,14 +119,6 @@
           </ul>
         </div>
       </div>
-      <div class="job">
-        <h3>Design &amp; Research Lead</h3>
-        <p class="org">I&amp;M Bank Kenya · 2020 to 2024</p>
-        <ul>
-          <li>Led research and rebuilt the bank’s digital journeys, onboarding and service blueprints: cross sell up <b>25%</b> and fewer customers lost during onboarding.</li>
-          <li>Wrote the <b>Product Development Framework</b> used by <b>7 squads</b>: sprint cadence, delivery governance and outcome tracking. Managed <b>5</b> product managers and a <b>KES 300M+</b> annual design budget.</li>
-        </ul>
-      </div>
     </div>
   </section>
 
@@ -126,9 +130,11 @@
     <p class="label sec-title">Experience</p>
     <div>
       <div class="job">
-        <h3>Design &amp; Research Lead, continued</h3>
+        <h3>Design &amp; Research Lead</h3>
         <p class="org">I&amp;M Bank Kenya · 2020 to 2024</p>
         <ul>
+          <li>Led research and rebuilt the bank’s digital journeys, onboarding and service blueprints: cross sell up <b>25%</b> and fewer customers lost during onboarding.</li>
+          <li>Wrote the <b>Product Development Framework</b> used by <b>7 squads</b>: sprint cadence, delivery governance and outcome tracking. Managed <b>5</b> product managers and a <b>KES 300M+</b> annual design budget.</li>
           <li>Led UX and delivery of short term digital lending: retail loan book up <b>15%</b>, and the <b>MSK Award 2023</b> for Best New Product.</li>
           <li>Measured and improved payment journeys across P2P, B2C and C2B: transaction performance up <b>40%</b> after release.</li>
           <li>Kept every release within Central Bank of Kenya guidelines, data protection and AML law, in a year the bank posted a KES 11.6B profit.</li>
@@ -161,12 +167,12 @@
     </div>
   </section>
 
+
   <section class="grid">
-    <p class="label sec-title">Skills</p>
-    <div class="skills">
-      <div><h4>Design and research</h4><p>Human centred design, design thinking, service blueprints, journey design, interaction design, research and validation frameworks.</p></div>
-      <div><h4>Product and build</h4><p>0 to 1 products, React, TypeScript, Python with FastAPI, Supabase and Postgres, agent frameworks, RAG pipelines, REST APIs.</p></div>
-      <div><h4>Leadership</h4><p>P&amp;L and portfolio management, building innovation squads (grew a banking innovation hub from 33 to 55 people on a KES 206M plan), squad operations, hiring and mentoring, CBK compliance, data protection and AML.</p></div>
+    <p class="label sec-title">Portfolio</p>
+    <div class="links">
+      <p><b>Modern edition</b><br /><a href="https://thashiznitt.github.io/work-portfolio/">thashiznitt.github.io/work-portfolio</a></p>
+      <p><b>90s edition</b><br /><a href="https://thashiznitt.github.io/work-portfolio/90s">thashiznitt.github.io/work-portfolio/90s</a></p>
     </div>
   </section>
 
