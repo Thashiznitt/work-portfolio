@@ -76,10 +76,13 @@ export function Story() {
   )
 }
 
-/** Official logo files where we have them (from Wikimedia Commons); the rest fall back to a wordmark in the brand colour. */
+/** Official logos: Coca-Cola and Safaricom from Wikimedia Commons, KCB, Equity and Britam from their own websites. Unknown names fall back to a wordmark. */
 const LOGOS: Record<string, string> = {
   'Coca‑Cola': asset('/assets/clients/coca-cola.svg'),
   Safaricom: asset('/assets/clients/safaricom.svg'),
+  'KCB Bank': asset('/assets/clients/kcb.png'),
+  'Equity Bank': asset('/assets/clients/equity.png'),
+  Britam: asset('/assets/clients/britam.png'),
 }
 const MARKS: Record<string, { color: string; font: string; style?: string; weight?: number }> = {
   'Coca‑Cola': { color: '#e41e2b', font: 'Georgia, serif', style: 'italic', weight: 700 },
