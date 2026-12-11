@@ -30,8 +30,16 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: /work-portfolio/
-      # Pages has no SPA rewrites: serve the app for unknown paths so deep links work.
-      - run: cp dist/index.html dist/404.html
+      # Pages has no SPA rewrites. Give every known route its own copy of the app
+      # so shared links return 200, and keep 404.html as a fallback for the rest.
+      - name: Write a page for each route
+        run: |
+          cp dist/index.html dist/404.html
+          routes="90s"
+          for s in safaricom-ai safaricom-consumer im-bank leadership; do routes="$routes work/$s 90s/work/$s"; done
+          for n in 1 2 3 4 5 6 7 8 9 10; do routes="$routes journey/$n"; done
+          for n in 1 2 3 4; do routes="$routes story/$n"; done
+          for r in $routes; do mkdir -p "dist/$r" && cp dist/index.html "dist/$r/index.html"; done
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
