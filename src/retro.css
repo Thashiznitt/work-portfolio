@@ -240,3 +240,10 @@ textarea.r-field { resize: vertical; }
 .r-legacy .sdcard__when { font-size: 13px; }
 @media (max-width: 759px) { .r-legacy .sdcards { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 900px) { .r-legacy .sdcards { grid-template-columns: repeat(6, 1fr); } }
+
+.r-legacy .squad { grid-template-columns: 1fr 1fr; }
+.r-legacy .budget { grid-template-columns: 1fr; }
+.r-legacy .budget__row { font-family: Tahoma, sans-serif; }
+.r-legacy .budget__track { background: #fff; box-shadow: var(--sunken); }
+.r-legacy .squad__people i { border-radius: 0; }
+@media (max-width: 759px) { .r-legacy .squad, .r-legacy .budget__top { grid-template-columns: 1fr; } }

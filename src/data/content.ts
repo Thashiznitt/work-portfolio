@@ -115,7 +115,7 @@ export type Block =
 
 export type DiagramName =
   | 'pdf' | 'roles' | 'innovation' | 'roadmap' | 'kpi'
-  | 'workshop' | 'validation' | 'insight' | 'blueprint' | 'agent' | 'ziidi' | 'squad' | 'cards'
+  | 'workshop' | 'validation' | 'insight' | 'blueprint' | 'agent' | 'ziidi' | 'squad' | 'budget' | 'cards'
 
 export interface CaseStudy {
   slug: CaseSlug
@@ -269,15 +269,17 @@ export const CASES: Record<CaseSlug, CaseStudy> = {
       s('03 · Cadence', 'Running the product rhythm', 'Discovery, requirements, sprint reviews and launch readiness on a fixed rhythm. Every two weeks squads groomed, planned and demoed; every quarter we reviewed outcomes against the roadmap and reset priorities. At Safaricom this approach lifted sprint velocity 25% while keeping work aligned with design standards.'),
       { type: 'diagram', name: 'innovation', caption: 'How new ideas moved from a problem worth solving to a solution worth building.' },
       { type: 'diagram', name: 'roadmap', caption: 'Delivery cadence for the digital lending launch on OTG Personal Banking.' },
-      s('04 · Innovation squad', 'Building an innovation squad for a bank', 'I helped build a bank’s innovation hub from a loose group of 33 people into a structured squad model: design, engineering and agile chapters, product owners and business translators side by side, and a plan to grow to 55 with new hires and specialist partners. The annual plan came to KES 206M and covered people, tools, hardware, training and a dedicated budget for experiments: two proofs of concept every quarter, Innovation Week campaigns and weekly lunch and learns.'),
-      { type: 'diagram', name: 'squad', caption: 'How the innovation hub was staffed, funded and run for a year. Figures from the annual plan; names and the bank removed.' },
-      s('05 · Toolkit', 'A shared toolkit for strategic design', 'To make design thinking a daily habit rather than a workshop event, I built a deck of 44 strategic design cards. Each card is one method, from interviews and empathy maps to future scenarios and LEGO serious play, so any squad can pick the right tool for the moment.'),
+      s('04 · Innovation squad', 'Building an innovation squad for a bank', 'I helped turn a bank’s innovation hub of 33 people into a structured squad model. The plan grew it to 64: twelve hires asked for by the chapter leads, a new nine person squad building native apps for branch tablets, and ten specialist partners on the business banking platform. Design, engineering, product and agile worked as chapters across seven delivery teams.'),
+      { type: 'diagram', name: 'squad', caption: 'Roles in each squad of the innovation hub, from the annual plan. Names and the bank are not shown.' },
+      s('05 · Hub budget', 'Funding the year', 'I shaped the annual plan with the chapter leads and finance: KES 206.4M, two thirds of it on people. The rest paid for tools and platforms, a dedicated budget for experiments and go to market, and the rituals that keep a hub learning, from weekly lunch and learns to Innovation Week.'),
+      { type: 'diagram', name: 'budget', caption: 'The hub’s annual budget, line by line, in KES millions. From the plan itself; the bank, people and vendors are not named.' },
+      s('06 · Toolkit', 'A shared toolkit for strategic design', 'To make design thinking a daily habit rather than a workshop event, I built a deck of 44 strategic design cards. Each card is one method, from interviews and empathy maps to future scenarios and LEGO serious play, so any squad can pick the right tool for the moment.'),
       { type: 'diagram', name: 'cards', caption: 'A selection from the 44 card Strategic Design Tools deck. Hover or tap a card to see when to use it.' },
       { type: 'photos', items: [{ src: asset('/assets/workshop-wall.jpg'), alt: 'A wall of method cards arranged as mindset, principles, methods and tools' }, { src: asset('/assets/workshop-board.jpg'), alt: 'Method cards pinned along a double diamond' }], caption: 'Design thinking workshops: mapping mindset, principles, methods and tools.' },
-      s('06 · Budgets and hiring', 'Planning money and people against outcomes', 'I planned budgets and resourcing against outcomes, from KES 300M+ a year at I&M Bank to KES 400M+ at Safaricom, and hired for the skills each project needed.'),
-      s('07 · Growing people', 'Growing designers and researchers', 'Clear KPIs, regular mentoring and progress tracking for each person on the team, with a weighted scorecard that tied individual goals to product outcomes.'),
+      s('07 · Budgets and hiring', 'Planning money and people against outcomes', 'I planned budgets and resourcing against outcomes, from KES 300M+ a year at I&M Bank to KES 400M+ at Safaricom, and hired for the skills each project needed.'),
+      s('08 · Growing people', 'Growing designers and researchers', 'Clear KPIs, regular mentoring and progress tracking for each person on the team, with a weighted scorecard that tied individual goals to product outcomes.'),
       { type: 'diagram', name: 'kpi', caption: 'The scorecard tied each person’s goals to product outcomes. Names removed.' },
-      s('08 · Reflection', 'What I’d do next', 'I would share the framework earlier and let squads shape it. The rules people help write are the ones they keep, and leading at scale is mostly about making good decisions easy to repeat.'),
+      s('09 · Reflection', 'What I’d do next', 'I would share the framework earlier and let squads shape it. The rules people help write are the ones they keep, and leading at scale is mostly about making good decisions easy to repeat.'),
     ],
     next: 'safaricom-ai',
   },

@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import type { DiagramName } from '../data/content'
 import { EASE, Reveal } from './ui'
 
@@ -489,51 +489,133 @@ function ZiidiDiagram({ caption }: { caption: string }) {
   )
 }
 
-// ---------------- Innovation squad (bank unnamed) ----------------
+// ---------------- Innovation hub: squads and budget (from the annual plan; bank, people and vendors unnamed) ----------------
 
-const TEAM = [
-  { chapter: 'Engineering', color: 'var(--accent)', now: [['Developers', 13], ['Data scientists', 2], ['Data engineer', 1]], add: 7 },
-  { chapter: 'Product', color: '#8a5cf6', now: [['Product owners', 3], ['Business translators', 2], ['Innovation and digital managers', 2], ['Commercialisation', 1]], add: 0 },
-  { chapter: 'Design', color: '#2f9e62', now: [['Designers', 3]], add: 2 },
-  { chapter: 'Agile', color: '#e0a32a', now: [['Scrum masters', 3], ['Quality analysts', 2], ['Delivery admin', 1]], add: 3 },
-] as const
-const SPEND: [string, number, string][] = [
-  ['Specialist partners', 66.1, 'var(--accent)'], ['New hires', 38.3, '#5b6bff'], ['Corporate app squad', 32.7, '#8a5cf6'],
-  ['Software and tools', 21.6, '#2f9e62'], ['Hardware', 10.2, '#6fc38a'], ['Platform support', 8, '#e0a32a'],
-  ['Training and conferences', 6.9, '#f0c36a'], ['Experiments', 6.7, '#e0533a'], ['Digital initiatives', 6.5, '#f08a74'], ['Culture and go to market', 9.3, '#b9b3a6'],
+type Chapter = 'eng' | 'design' | 'product' | 'agile'
+const CH: Record<Chapter, { label: string; color: string }> = {
+  eng: { label: 'Engineering', color: 'var(--accent)' },
+  design: { label: 'Design', color: '#2f9e62' },
+  product: { label: 'Product', color: '#8a5cf6' },
+  agile: { label: 'Agile and quality', color: '#e0a32a' },
+}
+const SQUADS: { name: string; tag: string; note: string; roles: [string, number, Chapter][] }[] = [
+  {
+    name: 'Core hub', tag: 'EXISTING · 7 TEAMS', note: 'The team I started with, spread across seven delivery teams.',
+    roles: [['Developers', 13, 'eng'], ['Data scientists', 2, 'eng'], ['Data engineer', 1, 'eng'], ['Designers', 3, 'design'], ['Product owners', 3, 'product'], ['Business translators', 2, 'product'], ['Innovation manager', 1, 'product'], ['Digital manager', 1, 'product'], ['Commercialisation lead', 1, 'product'], ['Scrum masters', 3, 'agile'], ['Quality analysts', 2, 'agile'], ['Delivery admin', 1, 'agile']],
+  },
+  {
+    name: 'Chapter growth', tag: 'NEW HIRES', note: 'Hires asked for by the chapter leads to close skill gaps.',
+    roles: [['Senior developers', 3, 'eng'], ['Intermediate developers', 2, 'eng'], ['Junior developers', 2, 'eng'], ['Senior designer', 1, 'design'], ['Junior UI and UX designer', 1, 'design'], ['Scrum master', 1, 'agile'], ['Quality analysts', 2, 'agile']],
+  },
+  {
+    name: 'Branch tablet app', tag: 'NEW SQUAD', note: 'A full squad building native apps that run on tablets in branches.',
+    roles: [['Android and iOS developers', 4, 'eng'], ['Back end engineer', 1, 'eng'], ['UI and UX designer', 1, 'design'], ['Quality assurance', 2, 'agile'], ['Scrum master', 1, 'agile']],
+  },
+  {
+    name: 'Specialist partners', tag: 'CONTRACTED', note: 'Partner engineers on the business banking platform, plus onboarding and lending systems.',
+    roles: [['Partner developers', 4, 'eng'], ['Core banking specialists', 2, 'eng'], ['Infrastructure, part time', 2, 'eng'], ['Database, part time', 1, 'eng'], ['Onboarding and lending systems', 1, 'eng']],
+  },
 ]
-const RHYTHM = [['8', 'proofs of concept a year, two every quarter'], ['52', 'lunch and learns, one every week'], ['20', 'training sessions a year across chapters'], ['2', 'Innovation Week campaigns a year']]
+const HEADCOUNT = SQUADS.reduce((a, q) => a + q.roles.reduce((b, [, n]) => b + n, 0), 0)
 
 function SquadDiagram({ caption }: { caption: string }) {
-  const total = SPEND.reduce((a, [, v]) => a + v, 0)
   return (
-    <Shell eyebrow="INNOVATION HUB · ANNUAL PLAN" title="An innovation squad, staffed and funded" body="Four chapters, one budget and a steady rhythm of experiments. The plan grew a team of 33 to 55 people and funded it for a year." caption={caption} wide={0}>
+    <Shell eyebrow="INNOVATION HUB · WHO IS IN EACH SQUAD" title={`From 33 to ${HEADCOUNT} people, squad by squad`} body="The plan kept the existing hub, grew each chapter, stood up a new squad for branch tablets and brought in specialist partners for the platform work. Every square is one person, coloured by chapter." caption={caption} wide={0}>
+      <div className="legend body-s">{(Object.keys(CH) as Chapter[]).map((k) => <span key={k}><i style={{ background: CH[k].color }} />{CH[k].label}</span>)}</div>
       <Stagger className="squad">
-        {TEAM.map((t) => {
-          const count = t.now.reduce((a, [, n]) => a + n, 0)
+        {SQUADS.map((q) => {
+          const count = q.roles.reduce((a, [, n]) => a + n, 0)
           return (
-            <Item key={t.chapter} className="squad__chapter">
-              <div className="squad__head"><span className="dot" style={{ background: t.color }} /><p className="diagram__title">{t.chapter}</p><p className="label muted">{count}{t.add ? ` + ${t.add} NEW` : ''}</p></div>
+            <Item key={q.name} className="squad__chapter">
+              <div className="squad__head"><p className="label muted">{q.tag}</p></div>
+              <div className="squad__title"><p className="diagram__title">{q.name}</p><p className="display-m">{count}</p></div>
               <div className="squad__people" aria-hidden>
-                {Array.from({ length: count }, (_, i) => <i key={i} style={{ background: t.color }} />)}
-                {Array.from({ length: t.add }, (_, i) => <i key={`n${i}`} className="is-new" style={{ borderColor: t.color }} />)}
+                {q.roles.flatMap(([r, n, c]) => Array.from({ length: n }, (_, i) => <i key={r + i} title={r} style={{ background: CH[c].color }} />))}
               </div>
-              <ul className="squad__roles body-s muted">{t.now.map(([r, n]) => <li key={r}><span>{r}</span><b>{n}</b></li>)}</ul>
+              <ul className="squad__roles body-s muted">{q.roles.map(([r, n, c]) => <li key={r}><span><i style={{ background: CH[c].color }} />{r}</span><b>{n}</b></li>)}</ul>
+              <p className="body-s muted squad__note">{q.note}</p>
             </Item>
           )
         })}
       </Stagger>
-      <div className="squad__budget">
-        <div className="squad__budget-head"><p className="label muted">WHERE KES 206M WENT</p><p className="display-m">KES 206M</p></div>
-        <div className="squad__bar">
-          {SPEND.map(([l, v, c], i) => (
-            <motion.span key={l} title={`${l}: KES ${v}M`} style={{ background: c, flexGrow: v }} initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: EASE, delay: i * 0.05 }} />
-          ))}
-        </div>
-        <div className="legend body-s">{SPEND.map(([l, v, c]) => <span key={l}><i style={{ background: c }} />{l} · {Math.round((v / total) * 100)}%</span>)}</div>
-      </div>
       <div className="squad__rhythm">
-        {RHYTHM.map(([n, l]) => <div key={l}><p className="display-m accent">{n}</p><p className="body-s muted">{l}</p></div>)}
+        {[['7', 'delivery teams sharing one way of working'], ['8', 'proofs of concept a year, two every quarter'], ['5', 'MVPs with a go to market budget'], ['52', 'lunch and learns, one every week']].map(([n, l]) => <div key={l}><p className="display-m accent">{n}</p><p className="body-s muted">{l}</p></div>)}
+      </div>
+    </Shell>
+  )
+}
+
+/** Annual plan in KES millions. Line items sum to the sheet's grand total of KES 206.39M. */
+const BUDGET: { group: string; color: string; lines: { name: string; capex?: boolean; items: [string, number][] }[] }[] = [
+  { group: 'People', color: 'var(--accent)', lines: [
+    { name: 'Specialist partners', items: [['4 partner developers', 25.36], ['2 core banking specialists', 24.85], ['Onboarding and lending systems specialist', 7.31], ['2 infrastructure engineers, part time', 6.62], ['Database engineer, part time', 1.99]] },
+    { name: 'New hires across chapters', items: [['7 engineers: 3 senior, 2 intermediate, 2 junior', 21.44], ['Agile: 1 scrum master, 2 quality analysts', 10.91], ['Design: 1 senior, 1 junior', 5.97]] },
+    { name: 'Branch tablet app squad', items: [['4 Android and iOS developers', 14.55], ['2 quality assurance', 7.27], ['UI and UX designer', 3.64], ['Back end engineer', 3.64], ['Scrum master', 3.64]] },
+  ] },
+  { group: 'Tools and platforms', color: '#2f9e62', lines: [
+    { name: 'Software', items: [['Engineering and cloud: code, builds, containers, testing, hosting, IDEs', 14.45], ['Planning and docs: Jira and Confluence', 2.27], ['Learning platforms for 36 people', 2.01], ['Design tools: Sketch, Zeplin, InVision, Framer, Miro, Adobe', 1.48], ['Collaboration and messaging', 1.37]] },
+    { name: 'Hardware', capex: true, items: [['23 MacBook Pros for developers and designers', 7.72], ['10 laptops for QA, analysts and scrum masters', 0.99], ['20 monitors', 0.99], ['Adapters and cables', 0.29], ['Meeting room phones', 0.22]] },
+    { name: 'Digital banking platform support', items: [['Vendor support for the digital banking platform', 8.0]] },
+  ] },
+  { group: 'Innovation and growth', color: '#8a5cf6', lines: [
+    { name: 'Experiments', items: [['Proofs of concept', 4.0], ['Innovation training and coaching', 1.0], ['Regional engagement', 0.8], ['Innovation Week and culture', 0.5], ['Industry forums', 0.32], ['Research subscriptions', 0.09]] },
+    { name: 'Digital initiatives', capex: true, items: [['Fintech partnerships across the value chain', 5.5], ['Agile adoption', 1.0]] },
+    { name: 'Go to market', items: [['Launch budget for five MVPs', 2.9], ['Email and SMS for cross sell', 0.88], ['Product analytics', 0.46]] },
+  ] },
+  { group: 'Culture and learning', color: '#e0a32a', lines: [
+    { name: 'Training and conferences', items: [['Conferences and meetups', 2.14], ['Product owner certifications', 1.56], ['Travel to learn', 1.4], ['Scrum master certifications and team rewards', 1.15], ['Design chapter learning', 0.65]] },
+    { name: 'Food', items: [['Weekly lunch for 80 colleagues', 2.5], ['Fruit and snacks', 0.85]] },
+    { name: 'Hub rituals', items: [['Weekly lunch and learns', 1.04], ['20 training sessions', 0.4], ['Rewards and recognition', 0.3]] },
+  ] },
+]
+const sum = (xs: [string, number][]) => xs.reduce((a, [, v]) => a + v, 0)
+const fmt = (v: number) => (v >= 1 ? v.toFixed(1) : v.toFixed(2)).replace(/\.0+$/, '')
+
+function BudgetDiagram({ caption }: { caption: string }) {
+  const [open, setOpen] = useState<string | null>('Specialist partners')
+  const lines = BUDGET.flatMap((g) => g.lines.map((l) => ({ ...l, color: g.color, total: sum(l.items) })))
+  const total = lines.reduce((a, l) => a + l.total, 0)
+  const max = Math.max(...lines.map((l) => l.total))
+  const capex = lines.filter((l) => l.capex).reduce((a, l) => a + l.total, 0)
+  return (
+    <Shell eyebrow="INNOVATION HUB · ANNUAL BUDGET" title={`Where KES ${total.toFixed(1)}M went`} body="Every line of the year’s plan, grouped four ways. Two thirds went on people. Open any line to see what it paid for." caption={caption} wide={0}>
+      <div className="budget__top">
+        {BUDGET.map((g) => {
+          const v = g.lines.reduce((a, l) => a + sum(l.items), 0)
+          return <div key={g.group}><p className="display-m" style={{ color: g.color }}>{Math.round((v / total) * 100)}%</p><p className="body-s"><b>{g.group}</b></p><p className="body-s muted">KES {v.toFixed(1)}M</p></div>
+        })}
+      </div>
+      <div className="squad__bar" aria-hidden>
+        {BUDGET.map((g, i) => (
+          <motion.span key={g.group} style={{ background: g.color, flexGrow: g.lines.reduce((a, l) => a + sum(l.items), 0) }} initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: EASE, delay: i * 0.08 }} />
+        ))}
+      </div>
+      <p className="body-s muted">Running costs KES {(total - capex).toFixed(1)}M · equipment and one off investments KES {capex.toFixed(1)}M</p>
+      <div className="budget">
+        {BUDGET.map((g) => (
+          <div key={g.group} className="budget__group">
+            <p className="label" style={{ color: g.color }}>{g.group}</p>
+            {g.lines.map((l) => {
+              const t = sum(l.items)
+              const isOpen = open === l.name
+              return (
+                <div key={l.name} className={`budget__line ${isOpen ? 'is-open' : ''}`}>
+                  <button className="budget__row" onClick={() => setOpen(isOpen ? null : l.name)} aria-expanded={isOpen}>
+                    <span className="budget__name">{l.name}{l.capex && <em> one off</em>}</span>
+                    <span className="budget__track"><motion.span style={{ background: g.color }} initial={{ width: 0 }} whileInView={{ width: `${(t / max) * 100}%` }} viewport={{ once: true }} transition={{ duration: 0.8, ease: EASE }} /></span>
+                    <span className="budget__val">{fmt(t)}M</span>
+                    <span className="budget__chev" aria-hidden>{isOpen ? '−' : '+'}</span>
+                  </button>
+                  {isOpen && (
+                    <motion.ul className="budget__items body-s" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} transition={{ duration: 0.35, ease: EASE }}>
+                      {l.items.map(([n, v]) => <li key={n}><span>{n}</span><span className="budget__dots" /><b>KES {fmt(v)}M</b></li>)}
+                    </motion.ul>
+                  )}
+                </div>
+              )
+            })}
+          </div>
+        ))}
       </div>
     </Shell>
   )
@@ -598,6 +680,7 @@ export function Diagram({ name, caption }: { name: DiagramName; caption: string 
     case 'agent': return <AgentDiagram caption={caption} />
     case 'ziidi': return <ZiidiDiagram caption={caption} />
     case 'squad': return <SquadDiagram caption={caption} />
+    case 'budget': return <BudgetDiagram caption={caption} />
     case 'cards': return <CardsDiagram caption={caption} />
   }
 }
