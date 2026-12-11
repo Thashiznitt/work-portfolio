@@ -1,3 +1,4 @@
+import { asset } from '../data/base'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { STORIES } from '../data/content'
@@ -75,7 +76,11 @@ export function Story() {
   )
 }
 
-/** Client names set as simple wordmarks in each brand's colour (text, not the official logo files). */
+/** Official logo files where we have them (from Wikimedia Commons); the rest fall back to a wordmark in the brand colour. */
+const LOGOS: Record<string, string> = {
+  'Coca‑Cola': asset('/assets/clients/coca-cola.svg'),
+  Safaricom: asset('/assets/clients/safaricom.svg'),
+}
 const MARKS: Record<string, { color: string; font: string; style?: string; weight?: number }> = {
   'Coca‑Cola': { color: '#e41e2b', font: 'Georgia, serif', style: 'italic', weight: 700 },
   Safaricom: { color: '#3aaa35', font: 'Karla, sans-serif', weight: 700 },
@@ -84,6 +89,7 @@ const MARKS: Record<string, { color: string; font: string; style?: string; weigh
   Britam: { color: '#0a4ea2', font: 'Karla, sans-serif', weight: 700 },
 }
 function ClientMark({ name }: { name: string }) {
+  if (LOGOS[name]) return <img className="client__logo" src={LOGOS[name]} alt={name} />
   const m = MARKS[name] ?? { color: 'var(--fg)', font: 'Karla, sans-serif', weight: 700 }
   return (
     <svg viewBox="0 0 220 60" role="img" aria-label={name}>
