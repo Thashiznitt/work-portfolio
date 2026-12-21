@@ -291,11 +291,6 @@ export function Retro() {
             })}
           </AnimatePresence>
         </div>
-
-        <div className="r-badges" aria-hidden>
-          <span className="r-construction">🚧 UNDER CONSTRUCTION 🚧</span>
-          <span className="r-counter">You are visitor <b>{String(hits).padStart(6, '0')}</b></span>
-        </div>
       </div>
 
       <AnimatePresence>
@@ -324,6 +319,7 @@ export function Retro() {
             </button>
           ))}
         </div>
+        <span className="r-counter" aria-hidden><span>You are visitor </span><b>{String(hits).padStart(6, '0')}</b></span>
         <Clock />
       </footer>
     </main>

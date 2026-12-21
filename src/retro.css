@@ -37,9 +37,7 @@
 .r-icon span { padding: 1px 3px; text-align: center; text-shadow: 1px 1px 0 #000; }
 .r-icon:focus-visible span, .r-icon:active span { background: var(--navy); outline: 1px dotted #fff; text-shadow: none; }
 
-.r-badges { position: absolute; right: 14px; bottom: 14px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; z-index: 1; }
-.r-construction { background: repeating-linear-gradient(45deg, #ffd400 0 12px, #000 12px 24px); color: #fff; font-family: 'Press Start 2P', monospace; font-size: 9px; padding: 8px 10px; text-shadow: 1px 1px 0 #000, -1px -1px 0 #000; animation: r-blink 1.2s steps(2) infinite; }
-.r-counter { background: #000; color: #2fd65c; font-family: 'VT323', monospace; font-size: 18px; padding: 2px 8px; border: 2px solid var(--gray); }
+.r-counter { background: #000; color: #2fd65c; font-family: 'VT323', monospace; font-size: 18px; line-height: 1; padding: 5px 8px; box-shadow: var(--sunken); white-space: nowrap; flex: none; }
 .r-counter b { color: #ff3b3b; letter-spacing: 2px; }
 @keyframes r-blink { 50% { opacity: .55; } }
 
@@ -147,11 +145,12 @@ textarea.r-field { resize: vertical; }
   .r-wizard__side span { writing-mode: horizontal-tb; transform: none; font-size: 18px; }
   .r-cards { grid-template-columns: 1fr 1fr; }
   .r-skill { grid-template-columns: 110px 1fr; }
-  .r-badges { position: static; align-items: center; margin-top: 14px; }
+  .r-counter > span { display: none; }
+  .r-tasks { overflow-x: auto; scrollbar-width: none; }
   .r-task span { display: none; }
   .r-task { flex: 0 0 auto; max-width: none; min-width: 36px; padding: 3px 8px; }
 }
-@media (prefers-reduced-motion: reduce) { .r-marquee span, .r-construction, .r-blink { animation: none; } .r-marquee span { padding-left: 8px; } }
+@media (prefers-reduced-motion: reduce) { .r-marquee span, .r-blink { animation: none; } .r-marquee span { padding-left: 8px; } }
 
 /* ---------- RemyNet Navigator: case studies as a homemade homepage ---------- */
 .r-win:has(.r-nav) .r-win__body { padding: 4px; display: flex; flex-direction: column; min-height: 0; flex: 1; overflow: hidden; }
