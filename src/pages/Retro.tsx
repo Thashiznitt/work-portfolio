@@ -319,7 +319,7 @@ export function Retro() {
             </button>
           ))}
         </div>
-        <span className="r-counter" aria-hidden><span>You are visitor </span><b>{String(hits).padStart(6, '0')}</b></span>
+        <span className="r-counter" aria-hidden><span>Visitor count </span><b>{String(hits).padStart(6, '0')}</b></span>
         <Clock />
       </footer>
     </main>
