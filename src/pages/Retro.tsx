@@ -216,9 +216,9 @@ export function Retro() {
   const params = useParams<{ slug?: string }>()
   const routeSlug = params.slug && params.slug in CASES ? (params.slug as CaseSlug) : null
   const [booted, setBooted] = useState(() => typeof sessionStorage !== 'undefined' && sessionStorage.getItem('remyos') === '1')
-  const [open, setOpen] = useState<WinId[]>(routeSlug ? ['about', 'work', 'case'] : ['about', 'work'])
+  const [open, setOpen] = useState<WinId[]>(routeSlug ? ['case'] : [])
   const [mini, setMini] = useState<WinId[]>([])
-  const [stack, setStack] = useState<WinId[]>(routeSlug ? ['work', 'about', 'case'] : ['work', 'about'])
+  const [stack, setStack] = useState<WinId[]>(routeSlug ? ['case'] : [])
   const [hist, setHist] = useState<{ list: CaseSlug[]; i: number }>({ list: [routeSlug ?? 'leadership'], i: 0 })
   const caseSlug = hist.list[hist.i]
   const finishBoot = () => { sessionStorage.setItem('remyos', '1'); setBooted(true) }
