@@ -35,8 +35,8 @@ jobs:
       - name: Write a page for each route
         run: |
           cp dist/index.html dist/404.html
-          routes="90s"
-          for s in safaricom-ai safaricom-consumer im-bank leadership; do routes="$routes work/$s 90s/work/$s"; done
+          routes="90s projects"
+          for s in safaricom-ai safaricom-consumer im-bank leadership oneapp circle-studio sixty her-bible; do routes="$routes work/$s 90s/work/$s"; done
           for n in 1 2 3 4 5 6 7 8 9 10; do routes="$routes journey/$n"; done
           for n in 1 2 3 4; do routes="$routes story/$n"; done
           for r in $routes; do mkdir -p "dist/$r" && cp dist/index.html "dist/$r/index.html"; done
