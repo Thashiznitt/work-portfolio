@@ -7,6 +7,7 @@ import { Button, EASE, Reveal } from './ui'
 
 const NAV = [
   { label: 'The journey', to: '/journey/1' },
+  { label: 'Projects', to: '/projects' },
   { label: 'Leadership', to: '/work/leadership' },
 ]
 

@@ -666,6 +666,33 @@ function CardsDiagram({ caption }: { caption: string }) {
   )
 }
 
+// ---------------- Circle Studio: the credit path (example price KES 500) ----------------
+
+const CREDIT: [string, string, string, string][] = [
+  ['01', 'Till activated', '5 customers', 'Your record starts'],
+  ['02', 'Steady sales', '120 sales', 'KES 40,000'],
+  ['03', 'Supplier verified', '280 sales', 'KES 93,000'],
+  ['04', 'Credit unlocked', '400 sales', 'KES 133,000'],
+]
+
+function CreditDiagram({ caption }: { caption: string }) {
+  return (
+    <Shell eyebrow="CIRCLE STUDIO · CREDIT PATH" title="Every sale moves you up" body="Four levels, built from the price of what the business already sells. Each one shows what to do and what it opens." caption={caption} wide={0}>
+      <Stagger className="credit">
+        {CREDIT.map(([n, title, need, get], i) => (
+          <Item key={n} className="credit__level">
+            <p className="label accent">LEVEL {n}</p>
+            <div className="credit__bar"><motion.div initial={{ width: 0 }} whileInView={{ width: `${(i + 1) * 25}%` }} viewport={{ once: true }} transition={{ duration: 1, ease: EASE, delay: 0.2 + i * 0.12 }} /></div>
+            <h4 className="credit__title">{title}</h4>
+            <p className="body-m muted">{need}</p>
+            <p className="credit__get">{get}</p>
+          </Item>
+        ))}
+      </Stagger>
+    </Shell>
+  )
+}
+
 export function Diagram({ name, caption }: { name: DiagramName; caption: string }) {
   switch (name) {
     case 'pdf': return <PdfDiagram caption={caption} />
@@ -682,5 +709,6 @@ export function Diagram({ name, caption }: { name: DiagramName; caption: string 
     case 'squad': return <SquadDiagram caption={caption} />
     case 'budget': return <BudgetDiagram caption={caption} />
     case 'cards': return <CardsDiagram caption={caption} />
+    case 'credit': return <CreditDiagram caption={caption} />
   }
 }

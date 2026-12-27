@@ -4,6 +4,7 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { Journey, JourneyIntro } from './pages/Journey'
 import { Story } from './pages/Story'
 import { CasePage } from './pages/CasePage'
+import { Projects } from './pages/Projects'
 import { Retro } from './pages/Retro'
 
 /** Scroll to the top on page change, or to the #hash target when there is one. */
@@ -35,6 +36,7 @@ export default function App() {
           <Route path="/journey/:n" element={<Journey />} />
           <Route path="/story/:n" element={<Story />} />
           <Route path="/overview" element={<Navigate to="/journey/1" replace />} />
+          <Route path="/projects" element={<Projects />} />
           <Route path="/work/:slug" element={<CasePage />} />
           <Route path="/90s" element={<Retro />} />
           <Route path="/90s/work/:slug" element={<Retro />} />

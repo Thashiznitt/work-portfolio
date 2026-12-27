@@ -1,13 +1,17 @@
 import { useEffect, useRef } from 'react'
-import { CASES, WORK, LINKS, type Block, type CaseSlug } from '../data/content'
+import { CASES, PROJECTS, WORK, LINKS, type Block, type CaseSlug } from '../data/content'
 import { Diagram } from '../components/Diagrams'
 
-export const CASE_ORDER: CaseSlug[] = ['leadership', 'safaricom-ai', 'safaricom-consumer', 'im-bank']
+export const CASE_ORDER: CaseSlug[] = ['leadership', 'safaricom-ai', 'safaricom-consumer', 'im-bank', ...PROJECTS]
 export const CASE_FILE: Record<CaseSlug, string> = {
   leadership: 'leadership.htm',
   'safaricom-ai': 'ai_agents.htm',
   'safaricom-consumer': 'ziidi.htm',
   'im-bank': 'im_bank.htm',
+  oneapp: 'oneapp.htm',
+  'circle-studio': 'circle_studio.htm',
+  sixty: 'sixty.htm',
+  'her-bible': 'her_bible.htm',
 }
 
 /** A 90s web browser window that shows one case study as a homemade homepage. */
@@ -43,6 +47,7 @@ export function RetroBrowser({ slug, go, history }: { slug: CaseSlug; go: (s: Ca
           <p className="r-page__tags">{c.tags.map((t) => <span key={t}>{t}</span>)}{slug === 'leadership' && <span className="r-new">NEW!</span>}</p>
           <h1 className="r-page__h1">{c.title}</h1>
           <p className="r-page__intro">{c.intro}</p>
+          {c.links && <p style={{ textAlign: 'center' }}>{c.links.map((l) => <span key={l.href}>[ <a href={l.href} target="_blank" rel="noreferrer">{l.label}</a> ] </span>)}</p>}
 
           <table className="r-page__meta">
             <tbody>{c.meta.map((m) => <tr key={m.label}><th>{m.label}</th><td>{m.value}</td></tr>)}</tbody>

@@ -54,9 +54,12 @@ export function JourneyIntro() {
         </h1>
         <motion.div className="intro__side" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE, delay: 0.5 }}>
           <p className="body-l muted">From art direction in Dubai to leading AI adoption at Safaricom. Travel the road, stop anywhere, and open the story behind each chapter.</p>
-          <Button to="/journey/1" className="intro__start">
-            <span className="only-lg">Start the journey</span><span className="only-sm">Start the journey ↓</span>
-          </Button>
+          <div className="intro__ctas">
+            <Button to="/journey/1" className="intro__start">
+              <span className="only-lg">Start the journey</span><span className="only-sm">Start the journey ↓</span>
+            </Button>
+            <Button to="/projects" variant="secondary">My projects</Button>
+          </div>
         </motion.div>
       </section>
 
@@ -253,6 +256,7 @@ function Destination() {
       <div className="destination__btns">
         <a className="btn btn--white" href={LINKS.email}><span>Email me</span><span className="btn__arrow">→</span></a>
         <a className="btn btn--ghost" href={LINKS.cv}>Download CV</a>
+        <Link className="btn btn--ghost" to="/projects">My projects</Link>
       </div>
     </>
   )

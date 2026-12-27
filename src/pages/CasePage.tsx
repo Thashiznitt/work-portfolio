@@ -1,7 +1,7 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { CASES, WORK, type Block, type CaseSlug } from '../data/content'
-import { CaseSection, EASE, MediaFrame, MetaItem, Metric, Reveal, Tag, WorkCard } from '../components/ui'
+import { Button, CaseSection, EASE, MediaFrame, MetaItem, Metric, Reveal, Tag, WorkCard } from '../components/ui'
 import { Contact, Page, SiteNav } from '../components/chrome'
 import { Diagram } from '../components/Diagrams'
 
@@ -16,10 +16,11 @@ export function CasePage() {
     <Page key={c.slug}>
       <SiteNav />
       <section className="wrap case-hero">
-        <motion.div {...up(0)}><Link to={`/journey/${c.chapter}`} className="back ui-m muted">←  All work</Link></motion.div>
+        <motion.div {...up(0)}><Link to={c.chapter ? `/journey/${c.chapter}` : '/projects'} className="back ui-m muted">←  {c.chapter ? 'All work' : 'All projects'}</Link></motion.div>
         <motion.div className="tags" {...up(0.05)}>{c.tags.map((t) => <Tag key={t} label={t} />)}</motion.div>
         <motion.h1 className="display-xl case-hero__title" {...up(0.1)}>{c.title}</motion.h1>
         <motion.p className="body-l muted case-hero__intro" {...up(0.2)}>{c.intro}</motion.p>
+        {c.links && <motion.div className="case-hero__links" {...up(0.25)}>{c.links.map((l, i) => <Button key={l.href} href={l.href} variant={i ? 'secondary' : 'primary'}>{l.label}</Button>)}</motion.div>}
         <motion.div className="meta" {...up(0.3)}>{c.meta.map((m) => <MetaItem key={m.label} {...m} />)}</motion.div>
       </section>
 
@@ -34,7 +35,7 @@ export function CasePage() {
       </section>
 
       <section className="wrap case-next">
-        <p className="label muted">Next case study</p>
+        <p className="label muted">{CASES[c.next].chapter ? 'Next case study' : 'Next project'}</p>
         <Reveal><WorkCard data={WORK[c.next]} size="large" /></Reveal>
       </section>
 
@@ -92,7 +93,7 @@ function BlockView({ b }: { b: Block }) {
     case 'screens':
       return (
         <Reveal className="media">
-          <div className="screens">
+          <div className={`screens ${b.phone ? 'screens--phone' : ''}`}>
             {b.srcs.map((src, i) => (
               <motion.img
                 key={src}

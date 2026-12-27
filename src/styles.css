@@ -588,3 +588,16 @@ img { display: block; max-width: 100%; }
 @media (max-width: 1100px) { .squad { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 900px) { .budget { grid-template-columns: 1fr; } .budget__top { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 600px) { .squad { grid-template-columns: 1fr; } .budget__row { grid-template-columns: 1fr 60px 16px; } .budget__track { grid-column: 1 / -1; grid-row: 2; } }
+
+/* My own products */
+.intro__ctas, .case-hero__links { display: flex; flex-wrap: wrap; gap: 12px; }
+.screens--phone img { height: auto; aspect-ratio: 600 / 1300; }
+.credit { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.credit__level { background: var(--surface-2); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.credit__bar { height: 8px; border-radius: 8px; background: var(--border); overflow: hidden; }
+.credit__bar > div { height: 100%; border-radius: 8px; background: var(--accent); }
+.credit__title, .credit__get { font-family: var(--display); font-weight: 400; font-size: 20px; line-height: 1.2; }
+.credit__get { margin-top: auto; color: var(--accent); }
+@media (max-width: 900px) { .credit { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .credit { grid-template-columns: 1fr; } }
+@media (max-width: 820px) { .intro__ctas { width: 100%; } .intro__ctas .btn { flex: 1; width: auto; min-width: 0; padding-inline: 12px; justify-content: center; white-space: nowrap; } .intro__ctas .btn--secondary .btn__arrow { display: none; } }

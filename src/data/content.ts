@@ -11,7 +11,7 @@ export const LINKS = {
 
 export type Gradient = 'blue' | 'green' | 'indigo' | 'orange' | 'soft'
 
-export type CaseSlug = 'safaricom-ai' | 'safaricom-consumer' | 'im-bank' | 'leadership'
+export type CaseSlug = 'safaricom-ai' | 'safaricom-consumer' | 'im-bank' | 'leadership' | 'oneapp' | 'circle-studio' | 'sixty' | 'her-bible'
 
 export interface Chapter {
   n: number
@@ -81,7 +81,14 @@ export const WORK: Record<CaseSlug, WorkCardData> = {
   'safaricom-consumer': { slug: 'safaricom-consumer', tags: ['Consumer', 'Fintech'], title: 'MySafaricom, ZiiDi and S‑Hook: money products for 50M+ customers', body: 'ZiiDi Trader puts the Nairobi stock market inside M‑PESA. Alongside it: the ZiiDi savings engine, a youth platform for 2.5M early adopters and MySafaricom journeys.', stat: '50M+ customers  ·  KES 4B fund', gradient: 'green' },
   'im-bank': { slug: 'im-bank', tags: ['Banking', 'Service design'], title: 'Rebuilding a bank’s digital journeys', body: 'Onboarding, service blueprints and short term digital lending at I&M Bank, from research to launch.', stat: '+25% cross sell  ·  MSK Award 2023', image: asset('/assets/im-app.png') },
   leadership: { slug: 'leadership', tags: ['Leadership', 'Operating model'], title: 'Leading teams that ship', body: 'The Product Development Framework for 7 squads, KES 400M+ budgets, and how I grow designers and researchers into leads.', stat: '7 squads  ·  +25% velocity', gradient: 'indigo' },
+  oneapp: { slug: 'oneapp', tags: ['OneApp', 'Consumer', 'Payments'], title: 'OneApp Lifestyle: find it, book it, pay for it', body: 'A lifestyle app for Kenya: events, tables, classes and trips in one place, with its own wallet and Leo, a concierge that asks before it spends.', stat: 'iPhone and web  ·  Live on the App Store', image: asset('/assets/projects/oneapp-cover.webp') },
+  'circle-studio': { slug: 'circle-studio', tags: ['Circle Studio', 'Business tools', 'Credit score'], title: 'OneApp Circle Studio: business tools that build a credit score', body: 'The business side of OneApp. Venues, studios and creators take bookings, sell tickets and get paid, and their sales build a credit record they can see.', stat: '12 kinds of business  ·  Free to start', image: asset('/assets/projects/circle-cover.webp') },
+  sixty: { slug: 'sixty', tags: ['Sixty', 'Habits', 'iPhone'], title: 'Sixty: build a habit by doing it 60 times', body: 'A habit builder with one big circle. Hold it when you have done the thing, and watch a journey of eight places light up.', stat: '60 times  ·  8 places', image: asset('/assets/projects/sixty-cover.webp') },
+  'her-bible': { slug: 'her-bible', tags: ['Her Bible', 'Faith', 'Content'], title: 'Her Bible: the women of the Bible, one minute at a time', body: 'A quote each day, 83 short stories and a private journal, matched to what today needs: courage, peace, hope or rest.', stat: '83 stories  ·  14 themes', image: asset('/assets/projects/herbible-cover.webp') },
 }
+
+/** My own products, in the order the Projects page shows them. */
+export const PROJECTS: CaseSlug[] = ['oneapp', 'circle-studio', 'sixty', 'her-bible']
 
 export const HOME = {
   eyebrow: 'Head of UX & Product  ·  Nairobi  ·  Open to remote',
@@ -108,18 +115,20 @@ export type Block =
   | { type: 'section'; eyebrow: string; heading: string; body: string }
   | { type: 'media'; placeholder?: string; caption: string; gradient?: Gradient; src?: string; fit?: 'cover' | 'contain' }
   | { type: 'stage'; src: string; caption: string; width: number; height: number; stageHeight: number }
-  | { type: 'screens'; srcs: string[]; caption: string }
+  | { type: 'screens'; srcs: string[]; caption: string; phone?: boolean }
   | { type: 'principles'; items: { n: string; title: string; body: string }[] }
   | { type: 'diagram'; name: DiagramName; caption: string }
   | { type: 'photos'; items: { src: string; alt: string }[]; caption: string }
 
 export type DiagramName =
   | 'pdf' | 'roles' | 'innovation' | 'roadmap' | 'kpi'
-  | 'workshop' | 'validation' | 'insight' | 'blueprint' | 'agent' | 'ziidi' | 'squad' | 'budget' | 'cards'
+  | 'workshop' | 'validation' | 'insight' | 'blueprint' | 'agent' | 'ziidi' | 'squad' | 'budget' | 'cards' | 'credit'
 
 export interface CaseStudy {
   slug: CaseSlug
-  chapter: number
+  /** Stop on the journey. My own products have none and live on the Projects page. */
+  chapter?: number
+  links?: { label: string; href: string }[]
   tags: string[]
   title: string
   intro: string
@@ -280,6 +289,140 @@ export const CASES: Record<CaseSlug, CaseStudy> = {
       s('08 · Growing people', 'Growing designers and researchers', 'Clear KPIs, regular mentoring and progress tracking for each person on the team, with a weighted scorecard that tied individual goals to product outcomes.'),
       { type: 'diagram', name: 'kpi', caption: 'The scorecard tied each person’s goals to product outcomes. Names removed.' },
       s('09 · Reflection', 'What I’d do next', 'I would share the framework earlier and let squads shape it. The rules people help write are the ones they keep, and leading at scale is mostly about making good decisions easy to repeat.'),
+    ],
+    next: 'oneapp',
+  },
+  oneapp: {
+    slug: 'oneapp',
+    tags: ['Consumer', 'Payments', 'AI concierge'],
+    title: 'OneApp Lifestyle: find it, book it, pay for it',
+    intro: 'A night out in Nairobi can take five apps and a few phone calls. OneApp Lifestyle puts finding something to do, booking it and paying for it in one place.',
+    meta: [
+      { label: 'Role', value: 'Product, design and build' },
+      { label: 'Company', value: 'DINARO' },
+      { label: 'Timeline', value: '2026 to now' },
+      { label: 'Platforms', value: 'iPhone · Web, also used on Android' },
+      { label: 'Status', value: 'Live on the App Store' },
+    ],
+    links: [{ label: 'App Store', href: 'https://apps.apple.com/app/id6758300910' }, { label: 'Website', href: 'https://www.oneapplifestyle.com' }],
+    hero: { src: asset('/assets/projects/oneapp-cover.webp'), fit: 'cover', caption: 'Home, Discover and the wallet.' },
+    metrics: [
+      { value: '1', label: 'app to find, book and pay' },
+      { value: '5', label: 'ways to pay: M‑Pesa, card, bank, crypto, Apple Pay' },
+      { value: 'Offline', label: 'tickets still open at the gate' },
+      { value: 'You', label: 'confirm every booking and payment' },
+    ],
+    blocks: [
+      s('01 · The problem', 'Plans fall apart between apps', 'You see an event on social media, buy the ticket somewhere else, book the table by phone and pay by M‑Pesa. Each step asks for the same details again, and each one is a place to give up.'),
+      s('02 · The product', 'One place for the whole plan', 'OneApp covers concerts and movies, restaurant tables, padel, Pilates and fitness classes, salons, coaches, flights and trips. The same steps repeat everywhere: choose, check the details, pick how to pay. Learn it once and you can book anything.'),
+      { type: 'screens', phone: true, srcs: Array.from({ length: 5 }, (_, i) => asset(`/assets/projects/oneapp-${i + 1}.webp`)), caption: 'OneApp Lifestyle on iPhone: home, Discover, an event, the wallet and sending money. Scroll sideways to see them all →' },
+      s('03 · Leo', 'A concierge that asks first', 'Leo plans an evening and gets each booking and payment ready. Nothing goes through until you confirm.'),
+      { type: 'principles', items: [
+        { n: '01', title: 'You confirm', body: 'Leo prepares, you decide. No booking or payment happens without a yes.' },
+        { n: '02', title: 'One way to pay', body: 'The same Pay with sheet appears everywhere, so paying for a flight feels like paying for a coffee.' },
+        { n: '03', title: 'Works at the gate', body: 'Tickets are kept in the app and open without a connection, where it matters most.' },
+      ] },
+      s('04 · Two sides', 'Businesses are part of it', 'Venues, studios, travel operators and creators join as Circles and run their side from Circle Studio. Booking requests also reach them on WhatsApp, so there is no new software to install.'),
+    ],
+    next: 'circle-studio',
+  },
+  'circle-studio': {
+    slug: 'circle-studio',
+    tags: ['Business tools', 'Credit score', 'Payments'],
+    title: 'OneApp Circle Studio: business tools that build a credit score',
+    intro: 'Circle Studio is the business side of OneApp. A salon, gym, venue or creator runs bookings, tickets, a shop and payouts from one app, and every sale builds a credit record they can see and use.',
+    meta: [
+      { label: 'Role', value: 'Product, design and build' },
+      { label: 'Company', value: 'DINARO' },
+      { label: 'Timeline', value: '2026 to now' },
+      { label: 'Platforms', value: 'iPhone · Web' },
+      { label: 'For', value: 'Venues, studios, shops, creators' },
+    ],
+    links: [{ label: 'Circle Studio', href: 'https://circles.oneapplifestyle.com' }],
+    hero: { src: asset('/assets/projects/circle-cover.webp'), fit: 'cover', caption: 'Running a class studio: today’s classes, the numbers and setup. Sample data.' },
+    metrics: [
+      { value: '12', label: 'kinds of business' },
+      { value: '6', label: 'steps to get started' },
+      { value: '4', label: 'levels to unlock credit' },
+      { value: 'KES 0', label: 'monthly fee' },
+    ],
+    blocks: [
+      s('01 · The problem', 'Good businesses that lenders cannot see', 'Many small businesses run on a phone, a notebook and M‑Pesa. The work is scattered, and when they need money for stock there is no record that shows how well they sell.'),
+      s('02 · Business tools', 'Run the day from one app', 'Circle Studio brings together events and check in, bookings, venue floor plans, vouchers, trips, creator videos, a wallet, and a team where each person sees only what they need. A business picks what it does and gets the tools that fit.'),
+      { type: 'screens', phone: true, srcs: Array.from({ length: 4 }, (_, i) => asset(`/assets/projects/circle-${i + 1}.webp`)), caption: 'Tools for a class studio: check in, numbers, class credits and setup. Sample data. Scroll sideways to see them all →' },
+      s('03 · Credit score', 'A score you earn by selling', 'Most credit scores are a number someone else keeps about you. Here it is a path. The levels come from the price of what a business already sells, so a target reads “120 sales”, not a formula, and each level says what it unlocks.'),
+      { type: 'diagram', name: 'credit', caption: 'The credit path for a business whose price is KES 500. Amounts are what it could apply for; a lender makes the decision.' },
+      { type: 'principles', items: [
+        { n: '01', title: 'Sales you can count', body: 'Targets are whole sales at the business’s own price. Anyone can tell how far there is to go.' },
+        { n: '02', title: 'Only what it can repay', body: 'An amount is offered only if the daily repayment fits what the business takes in a day now.' },
+        { n: '03', title: 'Straight to the supplier', body: 'The money is meant for stock, so the lender pays the supplier directly.' },
+      ] },
+      s('04 · Where it stands', 'Honest about what is still by hand', 'OneApp does not lend. A business applies from its credit path and the match with a lender is made by hand for now. Until a lender says yes, the sales record keeps growing.'),
+    ],
+    next: 'sixty',
+  },
+  sixty: {
+    slug: 'sixty',
+    tags: ['Habits', 'iPhone', 'Motion'],
+    title: 'Sixty: build a habit by doing it 60 times',
+    intro: 'Most habit trackers are long lists that make you feel behind. Sixty shows one habit, one big circle and one goal: do it 60 times.',
+    meta: [
+      { label: 'Role', value: 'Product, design and build' },
+      { label: 'Type', value: 'Own product' },
+      { label: 'Timeline', value: 'December 2026' },
+      { label: 'Platforms', value: 'iPhone, with widgets' },
+      { label: 'Status', value: 'Getting ready to launch' },
+    ],
+    hero: { src: asset('/assets/projects/sixty-cover.webp'), fit: 'cover', caption: 'Done for today, the journey and the year.' },
+    metrics: [
+      { value: '60', label: 'times to build a habit' },
+      { value: '8', label: 'places on the journey' },
+      { value: '1', label: 'gesture: hold the circle' },
+      { value: '0', label: 'accounts, emails or ads' },
+    ],
+    blocks: [
+      s('01 · The idea', 'Do one small thing, 60 times', 'Name a habit, pick the days and a time. When it is done, hold the big circle until it fills. Holding takes about a second, long enough to feel like you meant it, and holding again undoes a mistake.'),
+      { type: 'screens', phone: true, srcs: Array.from({ length: 6 }, (_, i) => asset(`/assets/projects/sixty-${i + 1}.webp`)), caption: 'Sixty on iPhone: today, streaks, the journey, the year and both looks. Scroll sideways to see them all →' },
+      s('02 · Motivation', 'Progress that forgives', 'Each time lights up one of eight places a little more, from The Stone to The Sun. Missing a day never takes anything back.'),
+      { type: 'principles', items: [
+        { n: '01', title: 'One at a time', body: 'Finish a habit and the next slides in by itself. There is no list to face.' },
+        { n: '02', title: 'Streaks with a safety net', body: 'Every 7 in a row earns a freeze, which saves the streak by itself on a missed day.' },
+        { n: '03', title: 'Private by default', body: 'Habits stay on the phone and in the person’s own iCloud. There is no sign in.' },
+      ] },
+      s('03 · Look', 'Black or white, nothing else', 'Two looks, big type and one shape. With colour gone, motion, sound and touch carry the reward.'),
+    ],
+    next: 'her-bible',
+  },
+  'her-bible': {
+    slug: 'her-bible',
+    tags: ['Faith', 'Content', 'iPhone'],
+    title: 'Her Bible: the women of the Bible, one minute at a time',
+    intro: 'Ruth stayed. Hannah prayed. Esther went to the king. Her Bible brings their words to the day you are having, with a daily quote, short stories and a quiet place to write.',
+    meta: [
+      { label: 'Role', value: 'Product, design and build' },
+      { label: 'Company', value: 'DINARO' },
+      { label: 'Timeline', value: '2026 to now' },
+      { label: 'Platforms', value: 'iPhone · iPad' },
+      { label: 'Status', value: 'Live on the App Store' },
+    ],
+    links: [{ label: 'App Store', href: 'https://apps.apple.com/app/id6759246707' }, { label: 'Website', href: 'https://herbible.dinaro.co.ke' }],
+    hero: { src: asset('/assets/projects/herbible-cover.webp'), fit: 'cover', caption: 'The daily quote, the stories and one of them, Ruth.' },
+    metrics: [
+      { value: '83', label: 'short stories of women' },
+      { value: '14', label: 'themes to choose from' },
+      { value: '1 min', label: 'to read a story' },
+      { value: 'Free', label: 'to start' },
+    ],
+    blocks: [
+      s('01 · The start', 'From True North to Her Bible', 'The app began as True North, with communities, events and a journal for many beliefs. It did a lot, for everyone. I rebuilt it around one reader and one question: what do you need today?'),
+      s('02 · The design', 'One choice sets the day', 'Pick a theme such as courage, peace, waiting or rest. The quote, verses, stories and journal all follow it, so there is one decision to make and nothing to search for.'),
+      { type: 'screens', phone: true, srcs: Array.from({ length: 5 }, (_, i) => asset(`/assets/projects/herbible-${i + 1}.webp`)), caption: 'Her Bible on iPhone: the daily quote, themes, stories, Ruth and the journal. Scroll sideways to see them all →' },
+      { type: 'principles', items: [
+        { n: '01', title: 'Open to one thing', body: 'A full screen picture and a single quote. Tap it to read the verse behind it.' },
+        { n: '02', title: 'Told simply', body: 'Each story takes about a minute, with the verse beside it.' },
+        { n: '03', title: 'Yours alone', body: 'The journal stays on the device, so people can write what they cannot say out loud.' },
+      ] },
+      s('03 · Outcome', 'A smaller app with a clearer promise', 'The communities and events are gone. What stayed is a quote, a verse, a story and a page to write on, in three tabs: Faith, Inspiration and Journal.'),
     ],
     next: 'safaricom-ai',
   },
